@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Permisos mínimos: solo leer el repo. Ningún secreto se usa en este workflow.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    steps:
+      # Acciones fijadas por SHA (no por tag mutable). Comentario = versión del SHA.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Instalar (sin scripts de instalación)
+        run: npm ci --ignore-scripts
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint (prohíbe child_process, eval, Function, vm)
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Respaldo lineal de regex disponible en este Node (lens_search)
+        run: node --v8-options | grep -q enable-experimental-regexp-engine-on-excessive-backtracks
+      - name: Tests e invariantes de SPEC §2
+        run: npm test
+      - name: Auditoría de dependencias de runtime
+        run: npm audit --omit=dev

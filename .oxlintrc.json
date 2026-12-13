@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "no-eval": "error",
+    "no-new-func": "error",
+    "no-implied-eval": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          { "name": "child_process", "message": "SPEC §2.1: MBC Lens nunca ejecuta procesos." },
+          { "name": "node:child_process", "message": "SPEC §2.1: MBC Lens nunca ejecuta procesos." },
+          { "name": "vm", "message": "SPEC §2.1: prohibido evaluar código." },
+          { "name": "node:vm", "message": "SPEC §2.1: prohibido evaluar código." },
+          { "name": "worker_threads", "message": "SPEC §2.1: prohibido worker_threads." },
+          { "name": "node:worker_threads", "message": "SPEC §2.1: prohibido worker_threads." },
+          { "name": "cluster", "message": "SPEC §2.1: prohibido." },
+          { "name": "node:cluster", "message": "SPEC §2.1: prohibido." },
+          { "name": "module", "message": "SPEC §2.1: prohibido createRequire/carga dinámica." },
+          { "name": "node:module", "message": "SPEC §2.1: prohibido createRequire/carga dinámica." },
+          { "name": "inspector", "message": "SPEC §2.1: prohibido." },
+          { "name": "node:inspector", "message": "SPEC §2.1: prohibido." },
+          { "name": "net", "importNames": ["createServer", "Server"], "message": "SPEC §2.8: solo stdio, sin puertos." },
+          { "name": "node:net", "importNames": ["createServer", "Server"], "message": "SPEC §2.8: solo stdio, sin puertos." }
+        ]
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "destructuredArrayIgnorePattern": "^_" }]
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ],
+  "ignorePatterns": ["dist/**", "node_modules/**"]
+}

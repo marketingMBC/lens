@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Analysis lab and local tool state: never commit
+/lab/
+/.lens-lab/
+.mbc-lens/
+.claude/
+
+# Environment files
+.env
+.env*
+!.env.example

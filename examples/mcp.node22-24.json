@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "mbc-lens": {
+      "type": "stdio",
+      "command": "/usr/bin/env",
+      "args": [
+        "-i",
+        "HOME=/home/you",
+        "PATH=/usr/bin:/bin:/opt/homebrew/bin",
+        "LENS_LAB=/home/you/.mbc-lens/lab",
+        "node",
+        "--enable-experimental-regexp-engine-on-excessive-backtracks",
+        "--disallow-code-generation-from-strings",
+        "--permission",
+        "--allow-fs-read=/path/to/mbc-lens",
+        "--allow-fs-read=/home/you/.mbc-lens/lab",
+        "--allow-fs-write=/home/you/.mbc-lens/lab",
+        "/path/to/mbc-lens/dist/server.js"
+      ]
+    }
+  }
+}
